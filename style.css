@@ -1,2 +1,11 @@
-.view {display: none;}
-.view.on {display: block;}
+.view {
+  display: none;
+}
+
+.view.on {
+  display: block;
+}
+
+nav a.active {
+  font-weight: bold;
+}
