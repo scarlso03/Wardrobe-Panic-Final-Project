@@ -1,3 +1,4 @@
+
 :root {
   --ivory: #F3F1EA;
   --stone: #CFC8B8;
@@ -12,7 +13,7 @@
 
 body {
   margin: 0;
-  background: var(--ivory);
+  background-color: var(--ivory);
   color: var(--bark);
   font-family: "DM Sans", sans-serif;
   font-size: 17px;
@@ -31,7 +32,7 @@ h2,
 h1 {
   font-size: 4rem;
   font-weight: 300;
-  line-height: 1.05;
+  line-height: 1.1;
   max-width: 12ch;
 }
 
@@ -44,7 +45,7 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 5vw;
+  padding: 20px 5%;
   border-bottom: 1px solid var(--stone);
 }
 
@@ -61,17 +62,17 @@ nav a {
   color: var(--bark);
   text-decoration: none;
   padding: 6px 14px;
-  border-radius: 99px;
+  border-radius: 30px;
 }
 
 nav a.active {
-  background: var(--stone);
+  background-color: var(--stone);
 }
 
 main {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 60px 5vw;
+  padding: 60px 5%;
 }
 
 .view {
@@ -90,16 +91,97 @@ main {
 
 .btn {
   display: inline-block;
-  background: var(--moss);
+  background-color: var(--moss);
   color: white;
   text-decoration: none;
   padding: 14px 32px;
-  border-radius: 99px;
-  font-weight: 500;
+  border-radius: 30px;
 }
 
 .btn:hover {
-  background: var(--bark);
+  background-color: var(--bark);
+}
+
+#categories {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+
+.category-button {
+  background-color: white;
+  color: var(--bark);
+  border: 1px solid var(--stone);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.category-button.selected {
+  background-color: var(--moss);
+  border-color: var(--moss);
+  color: white;
+}
+
+#tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tile {
+  height: 80px;
+  background-color: var(--stone);
+  color: var(--bark);
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.tile.selected {
+  background-color: var(--moss);
+  border-color: var(--moss);
+  color: white;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.add-row input {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border: 1px solid var(--stone);
+  border-radius: 30px;
+}
+
+.add-row button {
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: transparent;
+  color: var(--bark);
+  border: 2px solid var(--bark);
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.note {
+  color: var(--moss);
+  font-size: 0.9rem;
+  margin: 8px 0 24px;
 }
 
 @media (max-width: 600px) {
@@ -110,5 +192,9 @@ main {
   nav {
     flex-direction: column;
     gap: 12px;
+  }
+  
+  #tiles {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
