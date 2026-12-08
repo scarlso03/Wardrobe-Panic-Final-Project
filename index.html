@@ -42,10 +42,25 @@
   <a class="btn" href="#today">Next: today</a>
 </section>
 
-  <section class="view" id="v-today">
-    <h2>What is today like?</h2>
-    <p>The weather and occasion choices will go here.</p>
-  </section>
+ <section class="view" id="v-today">
+  <h2>What is today like?</h2>
+
+  <p class="label">Temperature <button id="unit-button" class="small-button">°F</button></p>
+  <p id="temp-text" class="big-number"></p>
+  <input type="range" id="temp-slider" min="0" max="110" value="64">
+
+  <p class="label">Weather</p>
+  <div class="button-row" id="weather-buttons"></div>
+
+  <p class="label">Where are you going?</p>
+  <div class="button-row" id="occasion-buttons"></div>
+
+  <p class="label">Vibe</p>
+  <div class="button-row" id="vibe-buttons"></div>
+
+  <p id="choice-message" class="note"></p>
+  <button id="find-button" class="btn">Find my outfit</button>
+</section>
 
   <section class="view" id="v-result">
     <h2>You already own this look.</h2>
