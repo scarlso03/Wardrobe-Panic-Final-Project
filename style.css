@@ -1,3 +1,79 @@
+:root {
+  --ivory: #F3F1EA;
+  --stone: #CFC8B8;
+  --moss: #5C6B4F;
+  --bark: #3B2F26;
+  --black: #1A1A18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--bark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+.logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  color: var(--black);
+  margin: 0;
+}
+
+h1 {
+  font-size: 4rem;
+  font-weight: 300;
+  line-height: 1.05;
+  max-width: 12ch;
+}
+
+h2 {
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5vw;
+  border-bottom: 1px solid var(--stone);
+}
+
+.logo {
+  font-size: 1.7rem;
+}
+
+nav div {
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  color: var(--bark);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+
+nav a.active {
+  background: var(--stone);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 5vw;
+}
+
 .view {
   display: none;
 }
@@ -6,6 +82,33 @@
   display: block;
 }
 
-nav a.active {
-  font-weight: bold;
+.intro {
+  margin: 16px 0 28px;
+  color: var(--moss);
+  font-size: 1.15rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--moss);
+  color: white;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--bark);
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
