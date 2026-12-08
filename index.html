@@ -25,11 +25,22 @@
     <a class="btn" href="#closet">Start with my closet</a>
   </section>
 
-  <section class="view" id="v-closet">
-    <h2>Your closet</h2>
-    <p>The closet will go here.</p>
-    <a class="btn" href="#today">Next: today</a>
-  </section>
+ <section class="view" id="v-closet">
+  <h2>Your closet</h2>
+  <p id="count"></p>
+
+  <div id="categories"></div>
+  <div id="tiles"></div>
+
+  <div class="add-row">
+    <input type="text" id="new-piece" placeholder="Add your own piece">
+    <button id="add-button">Add</button>
+    <button id="sample-button">Try a sample closet</button>
+  </div>
+
+  <p class="note">Tap what you own. Everything is saved in this browser.</p>
+  <a class="btn" href="#today">Next: today</a>
+</section>
 
   <section class="view" id="v-today">
     <h2>What is today like?</h2>
