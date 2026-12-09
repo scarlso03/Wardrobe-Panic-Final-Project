@@ -184,6 +184,67 @@ main {
   margin: 8px 0 24px;
 }
 
+.label {
+  font-size: 0.9rem;
+  color: var(--bark);
+  margin: 20px 0 6px;
+}
+
+.big-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.4rem;
+  color: var(--black);
+  margin: 0;
+}
+
+input[type="range"] {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 8px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.choice-button {
+  background-color: white;
+  color: var(--bark);
+  border: 1px solid var(--stone);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.choice-button.selected {
+  background-color: var(--moss);
+  border-color: var(--moss);
+  color: white;
+}
+
+.small-button {
+  background-color: transparent;
+  color: var(--bark);
+  border: 1px solid var(--bark);
+  border-radius: 30px;
+  padding: 2px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button.btn {
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+
+
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;
