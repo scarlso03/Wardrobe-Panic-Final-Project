@@ -1,6 +1,7 @@
 const pages = ["home", "closet", "today", "result"];
 const navLinks = document.querySelectorAll("nav a");
 
+
 const clothes = [
   { name: "Tank top", type: "top", minTemp: 78, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
   { name: "White tee", type: "top", minTemp: 65, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
@@ -45,29 +46,75 @@ const sampleItems = [
   "Denim jacket", "Cardigan", "Trench coat", "Rain jacket", "Sneakers", "Boots", "Loafers"
 ];
 
-let myCloset = JSON.parse(localStorage.getItem("myCloset")) || [];
-let addedItems = JSON.parse(localStorage.getItem("addedItems")) || [];
+let myCloset = [];
+
 let currentType = "top";
 
-function makeItem(name, type) {
-  return {
-    name: name,
-    type: type,
-    minTemp: -10,
-    maxTemp: 120,
-    minFormal: 1,
-    maxFormal: 3,
-    waterproof: false
-  };
+
+function isInCloset(name) {
+  for (let i = 0; i < myCloset.length; i++) {
+    if (myCloset[i] === name) {
+      return true;
+    }
+  }
+  return false;
 }
 
-addedItems.forEach((item) => {
-  clothes.push(makeItem(item.name, item.type));
-});
+function removeFromCloset(name) {
+  const newList = [];
+  for (let i = 0; i < myCloset.length; i++) {
+    if (myCloset[i] !== name) {
+      newList.push(myCloset[i]);
+    }
+  }
+  myCloset = newList;
+}
 
-function save() {
-  localStorage.setItem("myCloset", JSON.stringify(myCloset));
-  localStorage.setItem("addedItems", JSON.stringify(addedItems));
+function itemExists(name) {
+  for (let i = 0; i < clothes.length; i++) {
+    if (clothes[i].name.toLowerCase() === name.toLowerCase()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function makeTypeButton(type) {
+  const button = document.createElement("button");
+  button.className = "category-button";
+  button.textContent = type.label;
+
+  if (type.id === currentType) {
+    button.classList.add("selected");
+  }
+
+  button.addEventListener("click", function () {
+    currentType = type.id;
+    showCloset();
+  });
+
+  return button;
+}
+
+function makeTile(item) {
+  const tile = document.createElement("button");
+  tile.className = "tile";
+  tile.textContent = item.name;
+
+  if (isInCloset(item.name)) {
+    tile.classList.add("selected");
+  }
+
+  tile.addEventListener("click", function () {
+    if (isInCloset(item.name)) {
+      removeFromCloset(item.name);
+    } else {
+      myCloset.push(item.name);
+    }
+    showCloset();
+  });
+
+  return tile;
 }
 
 function showCloset() {
@@ -82,88 +129,197 @@ function showCloset() {
   }
 
   typeButtons.innerHTML = "";
-  types.forEach((type) => {
-    const button = document.createElement("button");
-    button.className = "category-button";
-    button.textContent = type.label;
-    if (type.id === currentType) {
-      button.classList.add("selected");
-    }
-    button.addEventListener("click", () => {
-      currentType = type.id;
-      showCloset();
-    });
-    typeButtons.appendChild(button);
-  });
+  for (let i = 0; i < types.length; i++) {
+    typeButtons.appendChild(makeTypeButton(types[i]));
+  }
 
   tiles.innerHTML = "";
-  clothes
-    .filter((item) => item.type === currentType)
-    .forEach((item) => {
-      const tile = document.createElement("button");
-      tile.className = "tile";
-      tile.textContent = item.name;
-      if (myCloset.includes(item.name)) {
-        tile.classList.add("selected");
-      }
-      tile.addEventListener("click", () => {
-        if (myCloset.includes(item.name)) {
-          myCloset = myCloset.filter((name) => name !== item.name);
-        } else {
-          myCloset.push(item.name);
-        }
-        save();
-        showCloset();
-      });
-      tiles.appendChild(tile);
-    });
+  for (let i = 0; i < clothes.length; i++) {
+    if (clothes[i].type === currentType) {
+      tiles.appendChild(makeTile(clothes[i]));
+    }
+  }
 }
 
-document.querySelector("#add-button").addEventListener("click", () => {
+function addItem() {
   const input = document.querySelector("#new-piece");
   const name = input.value.trim();
+
   if (name === "") {
     return;
   }
 
-  const exists = clothes.some((item) => item.name.toLowerCase() === name.toLowerCase());
-  if (!exists) {
-    addedItems.push({ name: name, type: currentType });
-    clothes.push(makeItem(name, currentType));
+  if (!itemExists(name)) {
+    clothes.push({
+      name: name,
+      type: currentType,
+      minTemp: -10,
+      maxTemp: 120,
+      minFormal: 1,
+      maxFormal: 3,
+      waterproof: false
+    });
   }
-  if (!myCloset.includes(name)) {
+
+  if (!isInCloset(name)) {
     myCloset.push(name);
   }
 
   input.value = "";
-  save();
   showCloset();
-});
+}
 
-document.querySelector("#sample-button").addEventListener("click", () => {
-  sampleItems.forEach((name) => {
-    if (!myCloset.includes(name)) {
-      myCloset.push(name);
+function addSampleCloset() {
+  for (let i = 0; i < sampleItems.length; i++) {
+    if (!isInCloset(sampleItems[i])) {
+      myCloset.push(sampleItems[i]);
     }
-  });
-  save();
+  }
   showCloset();
-});
+}
+
+document.querySelector("#add-button").addEventListener("click", addItem);
+document.querySelector("#sample-button").addEventListener("click", addSampleCloset);
+
+const weatherOptions = [
+  { id: "clear", label: "Clear" },
+  { id: "cloudy", label: "Cloudy" },
+  { id: "rainy", label: "Rainy" }
+];
+
+const occasionOptions = [
+  { id: "hangout", label: "Hanging out", formality: 1 },
+  { id: "class", label: "Class or work", formality: 2 },
+  { id: "date", label: "Date", formality: 2 },
+  { id: "formal", label: "Formal", formality: 3 }
+];
+
+const vibeOptions = [
+  { id: "comfy", label: "Comfy" },
+  { id: "polished", label: "Polished" },
+  { id: "bold", label: "Bold" }
+];
+
+const choices = {
+  temp: 64,
+  unit: "F",
+  weather: "clear",
+  occasion: "class",
+  vibe: "comfy"
+};
+
+function showTemp() {
+  const text = document.querySelector("#temp-text");
+  if (choices.unit === "F") {
+    text.textContent = choices.temp + "°F";
+  } else {
+    text.textContent = Math.round((choices.temp - 32) * 5 / 9) + "°C";
+  }
+}
+
+function makeChoiceButton(boxId, options, choiceName, option) {
+  const button = document.createElement("button");
+  button.className = "choice-button";
+  button.textContent = option.label;
+
+  if (choices[choiceName] === option.id) {
+    button.classList.add("selected");
+  }
+
+  button.addEventListener("click", function () {
+    choices[choiceName] = option.id;
+    showChoiceButtons(boxId, options, choiceName);
+  });
+
+  return button;
+}
+
+function showChoiceButtons(boxId, options, choiceName) {
+  const box = document.querySelector("#" + boxId);
+  box.innerHTML = "";
+
+  for (let i = 0; i < options.length; i++) {
+    box.appendChild(makeChoiceButton(boxId, options, choiceName, options[i]));
+  }
+}
+
+function getLabel(options, id) {
+  for (let i = 0; i < options.length; i++) {
+    if (options[i].id === id) {
+      return options[i].label;
+    }
+  }
+  return "";
+}
+
+function sliderMoved(event) {
+  choices.temp = Number(event.target.value);
+  showTemp();
+}
+
+function unitClicked(event) {
+  if (choices.unit === "F") {
+    choices.unit = "C";
+  } else {
+    choices.unit = "F";
+  }
+  event.target.textContent = "°" + choices.unit;
+  showTemp();
+}
+
+function findClicked() {
+  const message = document.querySelector("#choice-message");
+
+  if (myCloset.length === 0) {
+    message.textContent = "Add a few pieces to your closet first. You can try the sample closet.";
+    return;
+  }
+
+  message.textContent =
+    "Your choices: " + document.querySelector("#temp-text").textContent + ", " +
+    getLabel(weatherOptions, choices.weather).toLowerCase() + ", " +
+    getLabel(occasionOptions, choices.occasion).toLowerCase() + ", " +
+    getLabel(vibeOptions, choices.vibe).toLowerCase() + ".";
+}
+
+document.querySelector("#temp-slider").addEventListener("input", sliderMoved);
+document.querySelector("#unit-button").addEventListener("click", unitClicked);
+document.querySelector("#find-button").addEventListener("click", findClicked);
+
+showTemp();
+showChoiceButtons("weather-buttons", weatherOptions, "weather");
+showChoiceButtons("occasion-buttons", occasionOptions, "occasion");
+showChoiceButtons("vibe-buttons", vibeOptions, "vibe");
 
 function showPage() {
   let name = location.hash.slice(1);
 
-  if (!pages.includes(name)) {
+  let found = false;
+  for (let i = 0; i < pages.length; i++) {
+    if (pages[i] === name) {
+      found = true;
+    }
+  }
+  if (!found) {
     name = "home";
   }
 
-  pages.forEach((page) => {
-    document.querySelector("#v-" + page).classList.toggle("on", page === name);
-  });
+  for (let i = 0; i < pages.length; i++) {
+    const page = document.querySelector("#v-" + pages[i]);
+    if (pages[i] === name) {
+      page.classList.add("on");
+    } else {
+      page.classList.remove("on");
+    }
+  }
 
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === "#" + name);
-  });
+  for (let i = 0; i < navLinks.length; i++) {
+    if (navLinks[i].getAttribute("href") === "#" + name) {
+      navLinks[i].classList.add("active");
+    } else {
+      navLinks[i].classList.remove("active");
+    }
+  }
 
   if (name === "closet") {
     showCloset();
