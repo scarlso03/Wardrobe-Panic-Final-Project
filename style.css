@@ -243,7 +243,7 @@ button.btn {
   font-family: inherit;
   font-size: 1rem;
   cursor: pointer;
-
+}
 
 @media (max-width: 600px) {
   h1 {
