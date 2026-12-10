@@ -1,7 +1,7 @@
 const pages = ["home", "closet", "today", "result"];
 const navLinks = document.querySelectorAll("nav a");
 
-
+// list of every piece of clothing, with the weather and occasion it suits
 const clothes = [
   { name: "Tank top", type: "top", minTemp: 78, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
   { name: "White tee", type: "top", minTemp: 65, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
@@ -50,7 +50,7 @@ let myCloset = [];
 
 let currentType = "top";
 
-
+// goes through my closet and checks if this item is in it
 function isInCloset(name) {
   for (let i = 0; i < myCloset.length; i++) {
     if (myCloset[i] === name) {
