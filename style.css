@@ -317,14 +317,43 @@ button.btn:disabled {
 #why-list {
   padding-left: 20px;
 }
-
 #outfit-picture {
   background-color: var(--stone);
   border-radius: 18px;
   padding: 20px;
-  text-align: center;
-  max-width: 260px;
+  max-width: 220px;
   margin: 20px 0;
+}
+
+.figure-head {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--ivory);
+  margin: 0 auto 6px auto;
+}
+
+/* the thick border is where a layer (jacket) shows up */
+.figure-top {
+  width: 110px;
+  height: 90px;
+  border: 14px solid;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.figure-bottom {
+  width: 80px;
+  height: 110px;
+  border-radius: 6px;
+  margin: 6px auto;
+}
+
+.figure-shoes {
+  width: 90px;
+  height: 16px;
+  border-radius: 10px;
+  margin: 0 auto;
 }
 
 @media (max-width: 600px) {
