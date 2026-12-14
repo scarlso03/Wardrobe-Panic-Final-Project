@@ -273,6 +273,51 @@ button.btn {
   margin-left: 10px;
 }
 
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 28px 0 8px;
+}
+
+.box {
+  background-color: #E7ECD8;
+  border-left: 4px solid var(--moss);
+  padding: 16px 20px;
+  margin: 28px 0;
+  max-width: 600px;
+}
+
+.box h3 {
+  margin: 0 0 10px;
+}
+
+.worn-count {
+  display: block;
+  color: #6b5f55;
+  font-size: 0.85rem;
+}
+
+.message {
+  color: var(--moss);
+  min-height: 1.6em;
+}
+
+#wear-button,
+#shuffle-button {
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#why-list {
+  padding-left: 20px;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;
