@@ -479,8 +479,9 @@ function makeOutfit(wantDifferent) {
       tries++;
     }
   }
-
+  
   currentOutfit = outfit;
+  outfitLogged = false;
   showResult();
 }
 
