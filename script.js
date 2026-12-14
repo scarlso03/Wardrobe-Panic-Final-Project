@@ -376,6 +376,7 @@ function keepLeastWorn(list) {
 
 // Rule 3: the vibe decides which item gets picked
 function chooseFrom(list) {
+  list = keepLeastWorn(list);
   let best = [];
 
   if (choices.vibe === "comfy") {
