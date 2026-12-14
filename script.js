@@ -528,6 +528,7 @@ function showResult() {
   updateButtons();
 }
 
+
 // the "Why this outfit?" list explains every rule in plain words
 function showWhy() {
   const list = document.querySelector("#why-list");
@@ -577,12 +578,6 @@ function updateButtons() {
   } else {
     message.textContent = "";
   }
-}
-  let text = "";
-  for (let i = 0; i < currentOutfit.notes.length; i++) {
-    text = text + currentOutfit.notes[i] + " ";
-  }
-  notes.textContent = text;
 }
 
 // when "Find my outfit" is clicked
