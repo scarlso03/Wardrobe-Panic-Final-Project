@@ -287,3 +287,19 @@ button.btn {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+#sale-banner:empty {
+  display: none;
+}
+
+#sale-banner {
+  margin-top: 24px;
+}
+
+button.link-button {
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 0;
+}
