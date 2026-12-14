@@ -501,15 +501,83 @@ function showResult() {
   for (let i = 0; i < parts.length; i++) {
     if (parts[i].item !== null) {
       const row = document.createElement("li");
+
       const label = document.createElement("span");
       label.className = "piece-type";
       label.textContent = parts[i].label;
       row.appendChild(label);
+
       row.appendChild(document.createTextNode(parts[i].item.name));
+
+      const worn = document.createElement("span");
+      worn.className = "worn-count";
+      worn.textContent = describeWear(parts[i].item.name);
+      row.appendChild(worn);
+
       list.appendChild(row);
     }
   }
 
+  let text = "";
+  for (let i = 0; i < currentOutfit.notes.length; i++) {
+    text = text + currentOutfit.notes[i] + " ";
+  }
+  notes.textContent = text;
+
+  showWhy();
+  updateButtons();
+}
+
+// the "Why this outfit?" list explains every rule in plain words
+function showWhy() {
+  const list = document.querySelector("#why-list");
+  list.innerHTML = "";
+
+  let weatherText = "Weather: at " + document.querySelector("#temp-text").textContent;
+  if (choices.weather === "rainy") {
+    weatherText = weatherText + " with rain";
+  }
+  weatherText = weatherText + ", I only used pieces made for that.";
+
+  const reasons = [
+    weatherText,
+    "Occasion: " + getLabel(occasionOptions, choices.occasion) + " limits the choices to pieces that suit it.",
+    "Least worn first: I picked the pieces you have worn the fewest times.",
+    "Only your closet: nothing here is for sale, and nothing links to a store."
+  ];
+
+  for (let i = 0; i < reasons.length; i++) {
+    const item = document.createElement("li");
+    item.textContent = reasons[i];
+    list.appendChild(item);
+  }
+}
+
+// update the shuffle button, the wear button and the message
+function updateButtons() {
+  const shuffleButton = document.querySelector("#shuffle-button");
+  const wearButton = document.querySelector("#wear-button");
+  const message = document.querySelector("#wear-message");
+  const shufflesLeft = maxShuffles - shufflesUsed;
+
+  if (shufflesLeft > 0) {
+    shuffleButton.textContent = "Shuffle (" + shufflesLeft + " left)";
+    shuffleButton.disabled = false;
+  } else {
+    shuffleButton.textContent = "Shuffle";
+    shuffleButton.disabled = true;
+  }
+
+  wearButton.disabled = outfitLogged;
+
+  if (outfitLogged) {
+    message.textContent = "Logged. These pieces go to the back of the line next time.";
+  } else if (shufflesLeft <= 0) {
+    message.textContent = "You've seen enough. Wear one.";
+  } else {
+    message.textContent = "";
+  }
+}
   let text = "";
   for (let i = 0; i < currentOutfit.notes.length; i++) {
     text = text + currentOutfit.notes[i] + " ";
