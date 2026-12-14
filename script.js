@@ -678,5 +678,53 @@ function showPage() {
   }
 }
 
+/* ---------- Before you buy anything ---------- */
+function checkBeforeBuying() {
+  const input = document.querySelector("#buy-input");
+  const result = document.querySelector("#buy-result");
+  const words = input.value.toLowerCase().split(" ");
+  const matches = [];
+
+  for (let i = 0; i < clothes.length; i++) {
+    if (isInCloset(clothes[i].name)) {
+      let found = false;
+
+      for (let j = 0; j < words.length; j++) {
+        let word = words[j];
+
+        // turn "jackets" into "jacket"
+        if (word.length > 3 && word.endsWith("s")) {
+          word = word.slice(0, word.length - 1);
+        }
+
+        if (word.length > 2 && clothes[i].name.toLowerCase().indexOf(word) !== -1) {
+          found = true;
+        }
+      }
+
+      if (found) {
+        matches.push(clothes[i].name);
+      }
+    }
+  }
+
+  if (matches.length === 0) {
+    result.textContent = "Nothing like it in your closet yet. If you still want it tomorrow, you will know it is not just the rush.";
+    return;
+  }
+
+  let names = "";
+  for (let i = 0; i < matches.length; i++) {
+    names = names + matches[i];
+    if (i < matches.length - 1) {
+      names = names + ", ";
+    }
+  }
+  result.textContent = "You already own " + matches.length + " like this: " + names + ".";
+}
+
+document.querySelector("#wear-button").addEventListener("click", wearClicked);
+document.querySelector("#buy-button").addEventListener("click", checkBeforeBuying);
+
 window.addEventListener("hashchange", showPage);
 showPage();
