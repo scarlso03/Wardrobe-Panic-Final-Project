@@ -270,6 +270,13 @@ function unitClicked(event) {
 // the outfit being shown on the result page
 let currentOutfit = null;
 
+// how many times I've shuffled, the limit, whether I've logged this outfit,
+// and how many times I've worn each piece (it resets when the page reloads)
+let shufflesUsed = 0;
+const maxShuffles = 3;
+let outfitLogged = false;
+const wearCounts = {};
+
 /* ---------- Outfit rules ---------- */
 
 // how formal the chosen occasion is (1 to 3)
