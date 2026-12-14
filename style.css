@@ -318,6 +318,15 @@ button.btn:disabled {
   padding-left: 20px;
 }
 
+#outfit-picture {
+  background-color: var(--stone);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  max-width: 260px;
+  margin: 20px 0;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;
