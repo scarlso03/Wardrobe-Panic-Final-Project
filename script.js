@@ -595,13 +595,32 @@ function findClicked() {
   }
 
   message.textContent = "";
+  shufflesUsed = 0;
   makeOutfit(false);
   location.hash = "result";
 }
 
 // when "Shuffle" is clicked
 function shuffleClicked() {
+  if (shufflesUsed >= maxShuffles) {
+    return;
+  }
+  shufflesUsed++;
   makeOutfit(true);
+}
+
+// when "I'll wear this" is clicked, add 1 to each piece's count
+function wearClicked() {
+  const pieces = [currentOutfit.top, currentOutfit.bottom, currentOutfit.layer, currentOutfit.shoes];
+
+  for (let i = 0; i < pieces.length; i++) {
+    if (pieces[i] !== null) {
+      wearCounts[pieces[i].name] = getWearCount(pieces[i].name) + 1;
+    }
+  }
+
+  outfitLogged = true;
+  showResult();
 }
 
 document.querySelector("#shuffle-button").addEventListener("click", shuffleClicked);
