@@ -485,6 +485,58 @@ function makeOutfit(wantDifferent) {
   showResult();
 }
 
+// colors for the picture, taken from the site's palette
+const outfitColors = ["#5C6B4F", "#3B2F26", "#8A9A7B", "#A89F8D", "#1A1A18"];
+
+// pick a color for a piece of clothing from the list above
+function colorFor(item) {
+  if (item === null) {
+    return "#CFC8B8";
+  }
+  const number = item.name.length % outfitColors.length;
+  return outfitColors[number];
+}
+
+// color the boxes to match the outfit
+function drawOutfit() {
+  const top = document.querySelector("#figure-top");
+  const bottom = document.querySelector("#figure-bottom");
+  const shoes = document.querySelector("#figure-shoes");
+
+  // the top, with the layer shown as a thicker colored border
+  top.style.backgroundColor = colorFor(currentOutfit.top);
+  if (currentOutfit.layer !== null) {
+    top.style.borderColor = colorFor(currentOutfit.layer);
+  } else {
+    top.style.borderColor = colorFor(currentOutfit.top);
+  }
+
+  // a dress 
+  if (currentOutfit.top !== null && currentOutfit.top.name === "Dress") {
+    top.style.height = "190px";
+    bottom.style.display = "none";
+  } else {
+    top.style.height = "90px";
+
+    if (currentOutfit.bottom === null) {
+      bottom.style.display = "none";
+    } else {
+      bottom.style.display = "block";
+      bottom.style.backgroundColor = colorFor(currentOutfit.bottom);
+
+      if (currentOutfit.bottom.name === "Shorts") {
+        bottom.style.height = "50px";
+      } else if (currentOutfit.bottom.name === "Skirt") {
+        bottom.style.height = "70px";
+      } else {
+        bottom.style.height = "110px";
+      }
+    }
+  }
+
+  shoes.style.backgroundColor = colorFor(currentOutfit.shoes);
+}
+
 // show the outfit on the result page
 function showResult() {
   const list = document.querySelector("#result-list");
@@ -523,7 +575,7 @@ function showResult() {
     text = text + currentOutfit.notes[i] + " ";
   }
   notes.textContent = text;
-
+  drawOutfit();
   showWhy();
   updateButtons();
 }
