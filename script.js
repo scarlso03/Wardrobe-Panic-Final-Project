@@ -336,6 +336,44 @@ function getCandidates(type, relax) {
   return list;
 }
 
+// how many times have I worn this piece?
+function getWearCount(name) {
+  if (wearCounts[name] === undefined) {
+    return 0;
+  }
+  return wearCounts[name];
+}
+
+// words for the result page, like "worn 2 times"
+function describeWear(name) {
+  const count = getWearCount(name);
+  if (count === 0) {
+    return "not worn yet";
+  }
+  if (count === 1) {
+    return "worn 1 time";
+  }
+  return "worn " + count + " times";
+}
+
+// Rule: least worn first. Keep only the items worn the fewest times.
+function keepLeastWorn(list) {
+  let lowest = getWearCount(list[0].name);
+  for (let i = 0; i < list.length; i++) {
+    if (getWearCount(list[i].name) < lowest) {
+      lowest = getWearCount(list[i].name);
+    }
+  }
+
+  const result = [];
+  for (let i = 0; i < list.length; i++) {
+    if (getWearCount(list[i].name) === lowest) {
+      result.push(list[i]);
+    }
+  }
+  return result;
+}
+
 // Rule 3: the vibe decides which item gets picked
 function chooseFrom(list) {
   let best = [];
