@@ -267,6 +267,210 @@ function unitClicked(event) {
   showTemp();
 }
 
+// the outfit being shown on the result page
+let currentOutfit = null;
+
+/* ---------- Outfit rules ---------- */
+
+// how formal the chosen occasion is (1 to 3)
+function getFormality() {
+  for (let i = 0; i < occasionOptions.length; i++) {
+    if (occasionOptions[i].id === choices.occasion) {
+      return occasionOptions[i].formality;
+    }
+  }
+  return 2;
+}
+
+// Rule 1: does this item suit the weather and the occasion?
+// relax 0 = check both, 1 = ignore the occasion, 2 = ignore the temperature too
+function itemFits(item, relax) {
+  const formality = getFormality();
+
+  if (relax < 2) {
+    if (choices.temp < item.minTemp || choices.temp > item.maxTemp) {
+      return false;
+    }
+  }
+
+  if (relax < 1) {
+    if (item.minFormal > formality || item.maxFormal < formality) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// make a list of items I own, of one type, that fit
+function getCandidates(type, relax) {
+  const list = [];
+
+  for (let i = 0; i < clothes.length; i++) {
+    const item = clothes[i];
+    if (item.type === type && isInCloset(item.name) && itemFits(item, relax)) {
+      list.push(item);
+    }
+  }
+
+  // Rule 2: when it rains, use waterproof layers and shoes available
+  if (choices.weather === "rainy" && (type === "layer" || type === "shoes")) {
+    const waterproofItems = [];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].waterproof) {
+        waterproofItems.push(list[i]);
+      }
+    }
+    if (waterproofItems.length > 0) {
+      return waterproofItems;
+    }
+  }
+
+  return list;
+}
+
+// Rule 3: the vibe decides which item gets picked
+function chooseFrom(list) {
+  let best = [];
+
+  if (choices.vibe === "comfy") {
+    let lowest = 3;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].minFormal < lowest) {
+        lowest = list[i].minFormal;
+      }
+    }
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].minFormal === lowest) {
+        best.push(list[i]);
+      }
+    }
+  } else if (choices.vibe === "polished") {
+    let highest = 1;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].maxFormal > highest) {
+        highest = list[i].maxFormal;
+      }
+    }
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].maxFormal === highest) {
+        best.push(list[i]);
+      }
+    }
+  } else {
+    best = list;
+  }
+
+  const number = Math.floor(Math.random() * best.length);
+  return best[number];
+}
+
+// pick one item of a type. If nothing fits, loosen the rules a little.
+function pickForType(type, outfit, label) {
+  for (let relax = 0; relax < 3; relax++) {
+    const list = getCandidates(type, relax);
+
+    if (list.length > 0) {
+      if (relax === 1) {
+        outfit.notes.push("Nothing in your " + label + " matched the occasion exactly, so I ignored that rule.");
+      }
+      if (relax === 2) {
+        outfit.notes.push("Nothing in your " + label + " was made for this weather, so dress in layers.");
+      }
+      return chooseFrom(list);
+    }
+  }
+
+  outfit.notes.push("You haven't added any " + label + " yet.");
+  return null;
+}
+
+// put the whole outfit together
+function buildOutfit() {
+  const outfit = { top: null, bottom: null, layer: null, shoes: null, notes: [] };
+
+  outfit.top = pickForType("top", outfit, "tops");
+
+  // a dress doesn't need bottoms
+  if (outfit.top === null || outfit.top.name !== "Dress") {
+    outfit.bottom = pickForType("bottom", outfit, "bottoms");
+  }
+
+  // Rule 4: add a layer when it's cool or rainy
+  if (choices.temp < 68 || choices.weather === "rainy") {
+    outfit.layer = pickForType("layer", outfit, "layers");
+  }
+
+  outfit.shoes = pickForType("shoes", outfit, "shoes");
+
+  return outfit;
+}
+
+// get the name of an item, or "" if there isn't one
+function nameOf(item) {
+  if (item === null) {
+    return "";
+  }
+  return item.name;
+}
+
+// are two outfits exactly the same?
+function sameOutfit(a, b) {
+  return nameOf(a.top) === nameOf(b.top) &&
+    nameOf(a.bottom) === nameOf(b.bottom) &&
+    nameOf(a.layer) === nameOf(b.layer) &&
+    nameOf(a.shoes) === nameOf(b.shoes);
+}
+
+// make an outfit. If wantDifferent is true, try not to repeat the last one.
+function makeOutfit(wantDifferent) {
+  let outfit = buildOutfit();
+
+  if (wantDifferent && currentOutfit !== null) {
+    let tries = 0;
+    while (sameOutfit(outfit, currentOutfit) && tries < 10) {
+      outfit = buildOutfit();
+      tries++;
+    }
+  }
+
+  currentOutfit = outfit;
+  showResult();
+}
+
+// show the outfit on the result page
+function showResult() {
+  const list = document.querySelector("#result-list");
+  const notes = document.querySelector("#result-notes");
+  list.innerHTML = "";
+
+  const parts = [
+    { label: "Top", item: currentOutfit.top },
+    { label: "Bottom", item: currentOutfit.bottom },
+    { label: "Layer", item: currentOutfit.layer },
+    { label: "Shoes", item: currentOutfit.shoes }
+  ];
+
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i].item !== null) {
+      const row = document.createElement("li");
+      const label = document.createElement("span");
+      label.className = "piece-type";
+      label.textContent = parts[i].label;
+      row.appendChild(label);
+      row.appendChild(document.createTextNode(parts[i].item.name));
+      list.appendChild(row);
+    }
+  }
+
+  let text = "";
+  for (let i = 0; i < currentOutfit.notes.length; i++) {
+    text = text + currentOutfit.notes[i] + " ";
+  }
+  notes.textContent = text;
+}
+
+// when "Find my outfit" is clicked
 function findClicked() {
   const message = document.querySelector("#choice-message");
 
@@ -275,12 +479,17 @@ function findClicked() {
     return;
   }
 
-  message.textContent =
-    "Your choices: " + document.querySelector("#temp-text").textContent + ", " +
-    getLabel(weatherOptions, choices.weather).toLowerCase() + ", " +
-    getLabel(occasionOptions, choices.occasion).toLowerCase() + ", " +
-    getLabel(vibeOptions, choices.vibe).toLowerCase() + ".";
+  message.textContent = "";
+  makeOutfit(false);
+  location.hash = "result";
 }
+
+// when "Shuffle" is clicked
+function shuffleClicked() {
+  makeOutfit(true);
+}
+
+document.querySelector("#shuffle-button").addEventListener("click", shuffleClicked);
 
 document.querySelector("#temp-slider").addEventListener("input", sliderMoved);
 document.querySelector("#unit-button").addEventListener("click", unitClicked);
@@ -294,6 +503,7 @@ showChoiceButtons("vibe-buttons", vibeOptions, "vibe");
 function showPage() {
   let name = location.hash.slice(1);
 
+  // if the address doesn't match a page, go home
   let found = false;
   for (let i = 0; i < pages.length; i++) {
     if (pages[i] === name) {
@@ -304,6 +514,12 @@ function showPage() {
     name = "home";
   }
 
+  // the result page needs an outfit, so go to Today if there isn't one yet
+  if (name === "result" && currentOutfit === null) {
+    name = "today";
+  }
+
+  // show the chosen page and hide the others
   for (let i = 0; i < pages.length; i++) {
     const page = document.querySelector("#v-" + pages[i]);
     if (pages[i] === name) {
@@ -313,6 +529,7 @@ function showPage() {
     }
   }
 
+  // highlight the matching link in the nav bar
   for (let i = 0; i < navLinks.length; i++) {
     if (navLinks[i].getAttribute("href") === "#" + name) {
       navLinks[i].classList.add("active");
@@ -321,6 +538,7 @@ function showPage() {
     }
   }
 
+  // draw the closet whenever we land on that page
   if (name === "closet") {
     showCloset();
   }
