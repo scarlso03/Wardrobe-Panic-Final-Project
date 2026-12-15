@@ -355,6 +355,30 @@ button.btn:disabled {
   border-radius: 10px;
   margin: 0 auto;
 }
+/* Result page layout */
+.result-layout {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.result-layout #outfit-picture {
+  flex: none;
+  width: 220px;
+}
+
+.result-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* Keyboard focus: shows which button or link is selected */
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
 
 @media (max-width: 600px) {
   h1 {
