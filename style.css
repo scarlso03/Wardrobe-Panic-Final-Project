@@ -1,4 +1,4 @@
-
+/* ---------- Colors ---------- */
 :root {
   --ivory: #F3F1EA;
   --stone: #CFC8B8;
@@ -7,6 +7,7 @@
   --black: #1A1A18;
 }
 
+/* ---------- Basics ---------- */
 * {
   box-sizing: border-box;
 }
@@ -41,6 +42,14 @@ h2 {
   margin-bottom: 12px;
 }
 
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 28px 0 8px;
+}
+
+/* ---------- Navigation bar ---------- */
 nav {
   display: flex;
   justify-content: space-between;
@@ -69,6 +78,7 @@ nav a.active {
   background-color: var(--stone);
 }
 
+/* ---------- Pages ---------- */
 main {
   max-width: 1000px;
   margin: 0 auto;
@@ -89,6 +99,30 @@ main {
   font-size: 1.15rem;
 }
 
+.note {
+  color: var(--moss);
+  font-size: 0.9rem;
+  margin: 8px 0 24px;
+}
+
+.message {
+  color: var(--moss);
+  min-height: 1.6em;
+}
+
+.box {
+  background-color: #E7ECD8;
+  border-left: 4px solid var(--moss);
+  padding: 16px 20px;
+  margin: 28px 0;
+  max-width: 600px;
+}
+
+.box h3 {
+  margin: 0 0 10px;
+}
+
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
   background-color: var(--moss);
@@ -102,6 +136,48 @@ main {
   background-color: var(--bark);
 }
 
+button.btn {
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link-button {
+  display: inline-block;
+  color: var(--bark);
+  border: 2px solid var(--bark);
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  margin-left: 10px;
+}
+
+button.link-button {
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 0;
+}
+
+.small-button {
+  background-color: transparent;
+  color: var(--bark);
+  border: 1px solid var(--bark);
+  border-radius: 30px;
+  padding: 2px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ---------- Closet page ---------- */
 #categories {
   display: flex;
   gap: 8px;
@@ -178,12 +254,7 @@ main {
   cursor: pointer;
 }
 
-.note {
-  color: var(--moss);
-  font-size: 0.9rem;
-  margin: 8px 0 24px;
-}
-
+/* ---------- Today page ---------- */
 .label {
   font-size: 0.9rem;
   color: var(--bark);
@@ -227,22 +298,21 @@ input[type="range"] {
   color: white;
 }
 
-.small-button {
-  background-color: transparent;
-  color: var(--bark);
-  border: 1px solid var(--bark);
-  border-radius: 30px;
-  padding: 2px 12px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
+/* ---------- Result page ---------- */
+.result-layout {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
-button.btn {
-  border: none;
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
+.result-layout #outfit-picture {
+  flex: none;
+  width: 220px;
+}
+
+.result-info {
+  flex: 1;
+  min-width: 260px;
 }
 
 #result-list {
@@ -263,44 +333,10 @@ button.btn {
   text-transform: uppercase;
 }
 
-.link-button {
-  display: inline-block;
-  color: var(--bark);
-  border: 2px solid var(--bark);
-  text-decoration: none;
-  padding: 12px 30px;
-  border-radius: 30px;
-  margin-left: 10px;
-}
-
-h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 400;
-  font-size: 1.5rem;
-  margin: 28px 0 8px;
-}
-
-.box {
-  background-color: #E7ECD8;
-  border-left: 4px solid var(--moss);
-  padding: 16px 20px;
-  margin: 28px 0;
-  max-width: 600px;
-}
-
-.box h3 {
-  margin: 0 0 10px;
-}
-
 .worn-count {
   display: block;
   color: #6b5f55;
   font-size: 0.85rem;
-}
-
-.message {
-  color: var(--moss);
-  min-height: 1.6em;
 }
 
 #wear-button,
@@ -309,14 +345,11 @@ h3 {
   margin-bottom: 10px;
 }
 
-button.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 #why-list {
   padding-left: 20px;
 }
+
+/* ---------- Outfit picture ---------- */
 #outfit-picture {
   background-color: var(--stone);
   border-radius: 18px;
@@ -355,24 +388,29 @@ button.btn:disabled {
   border-radius: 10px;
   margin: 0 auto;
 }
-/* Result page layout */
-.result-layout {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
+
+/* ---------- Sale banner demo ---------- */
+#sale-banner:empty {
+  display: none;
 }
 
-.result-layout #outfit-picture {
-  flex: none;
-  width: 220px;
+#sale-banner {
+  margin-top: 24px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background-color: #e4442f;
+  color: white;
 }
 
-.result-info {
-  flex: 1;
-  min-width: 260px;
+#sale-banner.calm {
+  background-color: var(--moss);
+  letter-spacing: 0;
 }
 
-/* Keyboard focus: shows which button or link is selected */
+/* ---------- Keyboard focus ---------- */
+/* shows which button or link is selected when the Tab key is used */
 a:focus,
 button:focus,
 input:focus {
@@ -380,45 +418,30 @@ input:focus {
   outline-offset: 2px;
 }
 
+/* ---------- Small screens ---------- */
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;
-  }
-
-  nav {
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  #tiles {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-    main {
-    padding: 40px 5%;
   }
 
   h2 {
     font-size: 2rem;
   }
 
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  main {
+    padding: 40px 5%;
+  }
+
+  #tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .add-row input {
     width: 100%;
   }
-}
-
-#sale-banner:empty {
-  display: none;
-}
-
-#sale-banner {
-  margin-top: 24px;
-}
-
-button.link-button {
-  background-color: transparent;
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-  margin-left: 0;
 }
