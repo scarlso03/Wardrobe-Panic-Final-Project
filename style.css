@@ -393,6 +393,18 @@ input:focus {
   #tiles {
     grid-template-columns: repeat(2, 1fr);
   }
+  
+    main {
+    padding: 40px 5%;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .add-row input {
+    width: 100%;
+  }
 }
 
 #sale-banner:empty {
