@@ -1,4 +1,4 @@
-/* ---------- Colors ---------- */
+/* ---------- 1. Colors ---------- */
 :root {
   --ivory: #F3F1EA;
   --stone: #CFC8B8;
@@ -7,7 +7,8 @@
   --black: #1A1A18;
 }
 
-/* ---------- Basics ---------- */
+
+/* ---------- 2. Basics ---------- */
 * {
   box-sizing: border-box;
 }
@@ -49,7 +50,8 @@ h3 {
   margin: 28px 0 8px;
 }
 
-/* ---------- Navigation bar ---------- */
+
+/* ---------- 3. Navigation bar ---------- */
 nav {
   display: flex;
   justify-content: space-between;
@@ -78,7 +80,8 @@ nav a.active {
   background-color: var(--stone);
 }
 
-/* ---------- Pages ---------- */
+
+/* ---------- 4. Pages and boxes ---------- */
 main {
   max-width: 1000px;
   margin: 0 auto;
@@ -122,7 +125,8 @@ main {
   margin: 0 0 10px;
 }
 
-/* ---------- Buttons ---------- */
+
+/* ---------- 5. Buttons ---------- */
 .btn {
   display: inline-block;
   background-color: var(--moss);
@@ -166,6 +170,11 @@ button.link-button {
   margin-left: 0;
 }
 
+button.link-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .small-button {
   background-color: transparent;
   color: var(--bark);
@@ -177,7 +186,8 @@ button.link-button {
   cursor: pointer;
 }
 
-/* ---------- Closet page ---------- */
+
+/* ---------- 6. Closet page ---------- */
 #categories {
   display: flex;
   gap: 8px;
@@ -254,7 +264,8 @@ button.link-button {
   cursor: pointer;
 }
 
-/* ---------- Today page ---------- */
+
+/* ---------- 7. Today page ---------- */
 .label {
   font-size: 0.9rem;
   color: var(--bark);
@@ -298,7 +309,8 @@ input[type="range"] {
   color: white;
 }
 
-/* ---------- Result page ---------- */
+
+/* ---------- 8. Result page ---------- */
 .result-layout {
   display: flex;
   gap: 40px;
@@ -349,7 +361,8 @@ input[type="range"] {
   padding-left: 20px;
 }
 
-/* ---------- Outfit picture ---------- */
+
+/* ---------- 9. Outfit picture ---------- */
 #outfit-picture {
   background-color: var(--stone);
   border-radius: 18px;
@@ -389,7 +402,18 @@ input[type="range"] {
   margin: 0 auto;
 }
 
-/* ---------- Sale banner demo ---------- */
+
+/* ---------- 10. Keyboard focus ---------- */
+/* shows which button or link is selected when the Tab key is used */
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 11. Sale banner demo ---------- */
 #sale-banner:empty {
   display: none;
 }
@@ -409,16 +433,147 @@ input[type="range"] {
   letter-spacing: 0;
 }
 
-/* ---------- Keyboard focus ---------- */
-/* shows which button or link is selected when the Tab key is used */
-a:focus,
-button:focus,
-input:focus {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
+
+/* ---------- 12. Store mode (Christmas sale) ---------- */
+
+/* hidden until store mode turns on */
+#store-strip,
+#store-bar,
+#store-hero,
+#store-snow,
+#store-signup,
+.fake-price {
+  display: none;
 }
 
-/* ---------- Small screens ---------- */
+/* the store pieces */
+#store-strip {
+  background-color: #0b5d3b;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+
+#store-bar {
+  height: 8px;
+  background-image: repeating-linear-gradient(45deg, #c8102e 0, #c8102e 8px, white 8px, white 16px);
+}
+
+#store-hero {
+  background-color: #c8102e;
+  color: white;
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border: 3px dashed #e8c766;
+  margin-bottom: 12px;
+}
+
+#store-snow {
+  text-align: center;
+  color: #0b5d3b;
+  letter-spacing: 8px;
+  margin: 0 0 16px 0;
+}
+
+#store-signup {
+  background-color: white;
+  border: 3px dashed #e8c766;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+#store-signup button {
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* show the store pieces when store mode is on */
+body.store-mode #store-strip,
+body.store-mode #store-bar,
+body.store-mode #store-hero,
+body.store-mode #store-snow,
+body.store-mode #store-signup,
+body.store-mode .fake-price {
+  display: block;
+}
+
+/* change the look of the whole site when store mode is on */
+body.store-mode {
+  background-color: #fffdf7;
+  font-family: Arial, sans-serif;
+}
+
+body.store-mode h1,
+body.store-mode h2,
+body.store-mode h3 {
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  color: #0b5d3b;
+}
+
+body.store-mode nav {
+  border-bottom: 2px solid #0b5d3b;
+}
+
+body.store-mode nav a {
+  text-transform: uppercase;
+}
+
+body.store-mode .logo {
+  font-family: Arial, sans-serif;
+  color: #c8102e;
+}
+
+body.store-mode .intro {
+  color: #c8102e;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+body.store-mode .btn {
+  background-color: #0b5d3b;
+  border-radius: 0;
+}
+
+body.store-mode .category-button.selected,
+body.store-mode .choice-button.selected {
+  background-color: #0b5d3b;
+  border-color: #0b5d3b;
+}
+
+body.store-mode .tile {
+  height: auto;
+  min-height: 120px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 0;
+}
+
+body.store-mode .tile.selected {
+  background-color: #0b5d3b;
+  color: white;
+}
+
+body.store-mode .fake-price {
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+body.store-mode .fake-price b {
+  background-color: #c8102e;
+  color: white;
+  padding: 2px 6px;
+}
+
+
+/* ---------- 13. Small screens  ---------- */
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;

@@ -9,9 +9,10 @@
 </head>
 <body>
 
+  <!-- Store mode only: the countdown bar at the very top (hidden until the button is pressed) -->
   <div id="store-strip">Today only! Free shipping ends in: <span id="strip-time">00:09</span></div>
   <div id="store-bar"></div>
-  
+
   <nav>
     <span class="logo">Wardrobe Panic</span>
     <div>
@@ -22,6 +23,14 @@
   </nav>
 
   <main>
+
+    <!-- Store mode only: sale banner, snowflakes and sign-up box -->
+    <div id="store-hero">Christmas sale: up to 80% off sitewide. Shop now.</div>
+    <p id="store-snow">❄ ❄ ❄ ❄ ❄</p>
+    <div id="store-signup">
+      <p>Sign up to receive 10% OFF your first order.</p>
+      <button id="signup-no">No thanks, I have enough</button>
+    </div>
 
     <!-- Page 1: Home -->
     <section class="view" id="v-home">
@@ -110,13 +119,6 @@
     </section>
 
   </main>
-
-    <div id="store-hero">Christmas sale: up to 80% off sitewide. Shop now.</div>
-      <p id="store-snow">❄ ❄ ❄ ❄ ❄</p>
-    <div id="store-signup">
-      <p>Sign up to receive 10% OFF your first order.</p>
-      <button id="signup-no">No thanks, I have enough</button>
-    </div>
 
   <script src="script.js"></script>
 </body>
