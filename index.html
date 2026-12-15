@@ -1,108 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wardrobe Panic</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wardrobe Panic</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav>
-  <span class="logo">Wardrobe Panic</span>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#closet">My closet</a>
-    <a href="#today">Today</a>
-  </div>
-</nav>
-
-<main>
-  <section class="view" id="v-home">
-    <h1>Get dressed from what you already own.</h1>
-    <p class="intro">No timers, no scrolling, no "shop similar."</p>
-    <a class="btn" href="#closet">Start with my closet</a>
-
-    <p class="note">Curious what a typical store would do right now?</p>
-    <button id="banner-button" class="link-button">See what a sale banner does</button>
-    <div id="sale-banner"></div>
-  </section>
-
- <section class="view" id="v-closet">
-  <h2>Your closet</h2>
-  <p id="count"></p>
-
-  <div id="categories"></div>
-  <div id="tiles"></div>
-
-  <div class="add-row">
-  <input type="text" id="new-piece" placeholder="Add your own piece" aria-label="Add your own piece">
-    <button id="add-button">Add</button>
-    <button id="sample-button">Try a sample closet</button>
-  </div>
-
-  <div class="box">
-    <h3>Before you buy anything</h3>
-    <div class="add-row">
-      <input type="text" id="buy-input" placeholder="What are you thinking of buying?" aria-label="What are you thinking of buying">
-      <button id="buy-button">Check my closet</button>
+  <nav>
+    <span class="logo">Wardrobe Panic</span>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#closet">My closet</a>
+      <a href="#today">Today</a>
     </div>
-    <p id="buy-result"></p>
-  </div>
-  
-<p class="note">Tap what you own, then go to the next page.</p>
-<a class="btn" href="#today">Next: today</a>
-</section>
+  </nav>
 
- <section class="view" id="v-today">
-  <h2>What is today like?</h2>
+  <main>
 
-  <p class="label">Temperature <button id="unit-button" class="small-button">°F</button></p>
-  <p id="temp-text" class="big-number"></p>
-  <input type="range" id="temp-slider" min="0" max="110" value="64" aria-label="Temperature">
+    <!-- Page 1: Home -->
+    <section class="view" id="v-home">
+      <h1>Get dressed from what you already own.</h1>
+      <p class="intro">No timers, no scrolling, no "shop similar."</p>
+      <a class="btn" href="#closet">Start with my closet</a>
 
-  <p class="label">Weather</p>
-  <div class="button-row" id="weather-buttons"></div>
+      <p class="note">Curious what a typical store would do right now?</p>
+      <button id="banner-button" class="link-button">See what a sale banner does</button>
+      <div id="sale-banner"></div>
+    </section>
 
-  <p class="label">Where are you going?</p>
-  <div class="button-row" id="occasion-buttons"></div>
+    <!-- Page 2: My closet -->
+    <section class="view" id="v-closet">
+      <h2>Your closet</h2>
+      <p id="count"></p>
 
-  <p class="label">Vibe</p>
-  <div class="button-row" id="vibe-buttons"></div>
+      <div id="categories"></div>
+      <div id="tiles"></div>
 
-  <p id="choice-message" class="note"></p>
-  <button id="find-button" class="btn">Find my outfit</button>
-</section>
+      <div class="add-row">
+        <input type="text" id="new-piece" placeholder="Add your own piece" aria-label="Add your own piece">
+        <button id="add-button">Add</button>
+        <button id="sample-button">Try a sample closet</button>
+      </div>
 
-<section class="view" id="v-result">
-  <h2>You already own this look.</h2>
+      <div class="box">
+        <h3>Before you buy anything</h3>
+        <div class="add-row">
+          <input type="text" id="buy-input" placeholder="What are you thinking of buying?" aria-label="What are you thinking of buying">
+          <button id="buy-button">Check my closet</button>
+        </div>
+        <p id="buy-result"></p>
+      </div>
 
-  <div class="result-layout">
-    <div id="outfit-picture">
-      <div class="figure-head"></div>
-      <div class="figure-top" id="figure-top"></div>
-      <div class="figure-bottom" id="figure-bottom"></div>
-      <div class="figure-shoes" id="figure-shoes"></div>
-    </div>
+      <p class="note">Tap what you own, then go to the next page.</p>
+      <a class="btn" href="#today">Next: today</a>
+    </section>
 
-    <div class="result-info">
-      <ul id="result-list"></ul>
-      <p id="wear-message" class="message"></p>
-      <p id="result-notes" class="note"></p>
+    <!-- Page 3: Today -->
+    <section class="view" id="v-today">
+      <h2>What is today like?</h2>
 
-      <button id="wear-button" class="btn">I'll wear this</button>
-      <button id="shuffle-button" class="btn">Shuffle (3 left)</button>
-      <a class="link-button" href="#today">Change my choices</a>
+      <p class="label">Temperature <button id="unit-button" class="small-button">°F</button></p>
+      <p id="temp-text" class="big-number"></p>
+      <input type="range" id="temp-slider" min="0" max="110" value="64" aria-label="Temperature">
 
-      <h3>Why this outfit?</h3>
-      <ul id="why-list"></ul>
-    </div>
-  </div>
-</section>
+      <p class="label">Weather</p>
+      <div class="button-row" id="weather-buttons"></div>
 
-</main>
+      <p class="label">Where are you going?</p>
+      <div class="button-row" id="occasion-buttons"></div>
 
-<script src="script.js"></script>
+      <p class="label">Vibe</p>
+      <div class="button-row" id="vibe-buttons"></div>
+
+      <p id="choice-message" class="note"></p>
+      <button id="find-button" class="btn">Find my outfit</button>
+    </section>
+
+    <!-- Page 4: Result -->
+    <section class="view" id="v-result">
+      <h2>You already own this look.</h2>
+
+      <div class="result-layout">
+        <div id="outfit-picture">
+          <div class="figure-head"></div>
+          <div class="figure-top" id="figure-top"></div>
+          <div class="figure-bottom" id="figure-bottom"></div>
+          <div class="figure-shoes" id="figure-shoes"></div>
+        </div>
+
+        <div class="result-info">
+          <ul id="result-list"></ul>
+          <p id="wear-message" class="message"></p>
+          <p id="result-notes" class="note"></p>
+
+          <button id="wear-button" class="btn">I'll wear this</button>
+          <button id="shuffle-button" class="btn">Shuffle (3 left)</button>
+          <a class="link-button" href="#today">Change my choices</a>
+
+          <h3>Why this outfit?</h3>
+          <ul id="why-list"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
