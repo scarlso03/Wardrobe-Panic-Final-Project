@@ -1,7 +1,31 @@
+/* =====================================================
+   WARDROBE PANIC
+   Sections:
+   1. Pages
+   2. Data (clothes and options)
+   3. Things the site remembers
+   4. Closet page
+   5. Today page
+   6. Outfit rules
+   7. Result page
+   8. Button actions
+   9. Before you buy anything
+   10. Sale banner demo
+   11. Switching pages
+   12. Start
+   ===================================================== */
+
+
+/* ---------- 1. Pages ---------- */
 const pages = ["home", "closet", "today", "result"];
 const navLinks = document.querySelectorAll("nav a");
 
+
+/* ---------- 2. Data ---------- */
+
 // list of every piece of clothing, with the weather and occasion it suits
+// minTemp / maxTemp: the temperatures it works for (°F)
+// minFormal / maxFormal: 1 = casual, 3 = formal
 const clothes = [
   { name: "Tank top", type: "top", minTemp: 78, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
   { name: "White tee", type: "top", minTemp: 65, maxTemp: 120, minFormal: 1, maxFormal: 2, waterproof: false },
@@ -34,6 +58,7 @@ const clothes = [
   { name: "Flats", type: "shoes", minTemp: 55, maxTemp: 100, minFormal: 2, maxFormal: 3, waterproof: false }
 ];
 
+// the four kinds of clothes, for the buttons on the closet page
 const types = [
   { id: "top", label: "Tops" },
   { id: "bottom", label: "Bottoms" },
@@ -41,14 +66,68 @@ const types = [
   { id: "shoes", label: "Shoes" }
 ];
 
+// what the "Try a sample closet" button adds
 const sampleItems = [
   "White tee", "Striped tee", "Oxford shirt", "Sweater", "Jeans", "Black pants", "Chinos",
   "Denim jacket", "Cardigan", "Trench coat", "Rain jacket", "Sneakers", "Boots", "Loafers"
 ];
 
+// the choices on the Today page
+const weatherOptions = [
+  { id: "clear", label: "Clear" },
+  { id: "cloudy", label: "Cloudy" },
+  { id: "rainy", label: "Rainy" }
+];
+
+// formality: 1 = casual, 2 = in between, 3 = formal
+const occasionOptions = [
+  { id: "hangout", label: "Hanging out", formality: 1 },
+  { id: "class", label: "Class or work", formality: 2 },
+  { id: "date", label: "Date", formality: 2 },
+  { id: "formal", label: "Formal", formality: 3 }
+];
+
+const vibeOptions = [
+  { id: "comfy", label: "Comfy" },
+  { id: "polished", label: "Polished" },
+  { id: "bold", label: "Bold" }
+];
+
+// colors for the picture, from the site's palette
+const outfitColors = ["#5C6B4F", "#3B2F26", "#8A9A7B", "#A89F8D", "#1A1A18"];
+
+
+/* ---------- 3. Things the site remembers ---------- */
+// (they reset when the page reloads)
+
+// the names of the clothes I own
 let myCloset = [];
 
+// which kind of clothes the closet page is showing
 let currentType = "top";
+
+// what the person picked on the Today page
+const choices = {
+  temp: 64,
+  unit: "F",
+  weather: "clear",
+  occasion: "class",
+  vibe: "comfy"
+};
+
+// the outfit being shown on the result page
+let currentOutfit = null;
+
+// how many times I've shuffled, the limit, and whether I've logged this outfit
+let shufflesUsed = 0;
+const maxShuffles = 3;
+let outfitLogged = false;
+
+// how many times I've worn each piece
+const wearCounts = {};
+
+
+/* ---------- 4. Closet page ---------- */
 
 // goes through my closet and checks if this item is in it
 function isInCloset(name) {
@@ -60,6 +139,7 @@ function isInCloset(name) {
   return false;
 }
 
+// takes an item out of my closet
 function removeFromCloset(name) {
   const newList = [];
   for (let i = 0; i < myCloset.length; i++) {
@@ -70,6 +150,7 @@ function removeFromCloset(name) {
   myCloset = newList;
 }
 
+// checks if an item is already in the clothes list (ignores capital letters)
 function itemExists(name) {
   for (let i = 0; i < clothes.length; i++) {
     if (clothes[i].name.toLowerCase() === name.toLowerCase()) {
@@ -79,6 +160,7 @@ function itemExists(name) {
   return false;
 }
 
+// makes a button for tops, bottoms, layers or shoes
 function makeTypeButton(type) {
   const button = document.createElement("button");
   button.className = "category-button";
@@ -96,6 +178,7 @@ function makeTypeButton(type) {
   return button;
 }
 
+// makes a tile for one piece of clothing
 function makeTile(item) {
   const tile = document.createElement("button");
   tile.className = "tile";
@@ -117,6 +200,7 @@ function makeTile(item) {
   return tile;
 }
 
+// draws the whole closet page
 function showCloset() {
   const count = document.querySelector("#count");
   const typeButtons = document.querySelector("#categories");
@@ -141,6 +225,7 @@ function showCloset() {
   }
 }
 
+// adds a piece the person typed in
 function addItem() {
   const input = document.querySelector("#new-piece");
   const name = input.value.trim();
@@ -149,6 +234,7 @@ function addItem() {
     return;
   }
 
+  // a new piece works in any weather and for any occasion
   if (!itemExists(name)) {
     clothes.push({
       name: name,
@@ -169,6 +255,7 @@ function addItem() {
   showCloset();
 }
 
+// fills the closet with the sample pieces
 function addSampleCloset() {
   for (let i = 0; i < sampleItems.length; i++) {
     if (!isInCloset(sampleItems[i])) {
@@ -178,36 +265,10 @@ function addSampleCloset() {
   showCloset();
 }
 
-document.querySelector("#add-button").addEventListener("click", addItem);
-document.querySelector("#sample-button").addEventListener("click", addSampleCloset);
 
-const weatherOptions = [
-  { id: "clear", label: "Clear" },
-  { id: "cloudy", label: "Cloudy" },
-  { id: "rainy", label: "Rainy" }
-];
+/* ---------- 5. Today page ---------- */
 
-const occasionOptions = [
-  { id: "hangout", label: "Hanging out", formality: 1 },
-  { id: "class", label: "Class or work", formality: 2 },
-  { id: "date", label: "Date", formality: 2 },
-  { id: "formal", label: "Formal", formality: 3 }
-];
-
-const vibeOptions = [
-  { id: "comfy", label: "Comfy" },
-  { id: "polished", label: "Polished" },
-  { id: "bold", label: "Bold" }
-];
-
-const choices = {
-  temp: 64,
-  unit: "F",
-  weather: "clear",
-  occasion: "class",
-  vibe: "comfy"
-};
-
+// shows the temperature in °F or °C
 function showTemp() {
   const text = document.querySelector("#temp-text");
   if (choices.unit === "F") {
@@ -217,6 +278,7 @@ function showTemp() {
   }
 }
 
+// makes one choice button
 function makeChoiceButton(boxId, options, choiceName, option) {
   const button = document.createElement("button");
   button.className = "choice-button";
@@ -234,6 +296,7 @@ function makeChoiceButton(boxId, options, choiceName, option) {
   return button;
 }
 
+// shows a row of choice buttons and highlights the chosen one
 function showChoiceButtons(boxId, options, choiceName) {
   const box = document.querySelector("#" + boxId);
   box.innerHTML = "";
@@ -243,6 +306,7 @@ function showChoiceButtons(boxId, options, choiceName) {
   }
 }
 
+// finds the label for a chosen id, like "class" gives "Class or work"
 function getLabel(options, id) {
   for (let i = 0; i < options.length; i++) {
     if (options[i].id === id) {
@@ -252,11 +316,13 @@ function getLabel(options, id) {
   return "";
 }
 
+// when the slider moves
 function sliderMoved(event) {
   choices.temp = Number(event.target.value);
   showTemp();
 }
 
+// when the °F / °C button is clicked
 function unitClicked(event) {
   if (choices.unit === "F") {
     choices.unit = "C";
@@ -267,17 +333,8 @@ function unitClicked(event) {
   showTemp();
 }
 
-// the outfit being shown on the result page
-let currentOutfit = null;
 
-// how many times I've shuffled, the limit, whether I've logged this outfit,
-// and how many times I've worn each piece (it resets when the page reloads)
-let shufflesUsed = 0;
-const maxShuffles = 3;
-let outfitLogged = false;
-const wearCounts = {};
-
-/* ---------- Outfit rules ---------- */
+/* ---------- 6. Outfit rules ---------- */
 
 // how formal the chosen occasion is (1 to 3)
 function getFormality() {
@@ -309,7 +366,7 @@ function itemFits(item, relax) {
   return true;
 }
 
-// make a list of items I own, of one type, that fit
+// makes a list of items I own, of one type, that fit
 function getCandidates(type, relax) {
   const list = [];
 
@@ -320,7 +377,7 @@ function getCandidates(type, relax) {
     }
   }
 
-  // Rule 2: when it rains, use waterproof layers and shoes available
+  // Rule 2: when it rains, use waterproof layers and shoes if I have them
   if (choices.weather === "rainy" && (type === "layer" || type === "shoes")) {
     const waterproofItems = [];
     for (let i = 0; i < list.length; i++) {
@@ -356,7 +413,7 @@ function describeWear(name) {
   return "worn " + count + " times";
 }
 
-// Rule: least worn first. Keep only the items worn the fewest times.
+// Rule 3: least worn first. Keep only the items worn the fewest times.
 function keepLeastWorn(list) {
   let lowest = getWearCount(list[0].name);
   for (let i = 0; i < list.length; i++) {
@@ -374,12 +431,13 @@ function keepLeastWorn(list) {
   return result;
 }
 
-// Rule 3: the vibe decides which item gets picked
+// Rule 4: the vibe decides which of the remaining items gets picked
 function chooseFrom(list) {
   list = keepLeastWorn(list);
   let best = [];
 
   if (choices.vibe === "comfy") {
+    // keep the most casual items
     let lowest = 3;
     for (let i = 0; i < list.length; i++) {
       if (list[i].minFormal < lowest) {
@@ -392,6 +450,7 @@ function chooseFrom(list) {
       }
     }
   } else if (choices.vibe === "polished") {
+    // keep the most formal items
     let highest = 1;
     for (let i = 0; i < list.length; i++) {
       if (list[i].maxFormal > highest) {
@@ -404,6 +463,7 @@ function chooseFrom(list) {
       }
     }
   } else {
+    // bold: any item can be picked
     best = list;
   }
 
@@ -411,7 +471,7 @@ function chooseFrom(list) {
   return best[number];
 }
 
-// pick one item of a type. If nothing fits, loosen the rules a little.
+// picks one item of a type. If nothing fits, loosen the rules a little.
 function pickForType(type, outfit, label) {
   for (let relax = 0; relax < 3; relax++) {
     const list = getCandidates(type, relax);
@@ -431,7 +491,7 @@ function pickForType(type, outfit, label) {
   return null;
 }
 
-// put the whole outfit together
+// Rule 5: put the whole outfit together
 function buildOutfit() {
   const outfit = { top: null, bottom: null, layer: null, shoes: null, notes: [] };
 
@@ -442,7 +502,7 @@ function buildOutfit() {
     outfit.bottom = pickForType("bottom", outfit, "bottoms");
   }
 
-  // Rule 4: add a layer when it's cool or rainy
+  // add a layer when it's cool or rainy
   if (choices.temp < 68 || choices.weather === "rainy") {
     outfit.layer = pickForType("layer", outfit, "layers");
   }
@@ -452,7 +512,7 @@ function buildOutfit() {
   return outfit;
 }
 
-// get the name of an item, or "" if there isn't one
+// gets the name of an item, or "" if there isn't one
 function nameOf(item) {
   if (item === null) {
     return "";
@@ -468,7 +528,7 @@ function sameOutfit(a, b) {
     nameOf(a.shoes) === nameOf(b.shoes);
 }
 
-// make an outfit. If wantDifferent is true, try not to repeat the last one.
+// makes an outfit. If wantDifferent is true, try not to repeat the last one.
 function makeOutfit(wantDifferent) {
   let outfit = buildOutfit();
 
@@ -479,16 +539,16 @@ function makeOutfit(wantDifferent) {
       tries++;
     }
   }
-  
+
   currentOutfit = outfit;
   outfitLogged = false;
   showResult();
 }
 
-// colors for the picture, taken from the site's palette
-const outfitColors = ["#5C6B4F", "#3B2F26", "#8A9A7B", "#A89F8D", "#1A1A18"];
 
-// pick a color for a piece of clothing from the list above
+/* ---------- 7. Result page ---------- */
+
+// picks a color for a piece of clothing from the palette
 function colorFor(item) {
   if (item === null) {
     return "#CFC8B8";
@@ -497,7 +557,7 @@ function colorFor(item) {
   return outfitColors[number];
 }
 
-// color the boxes to match the outfit
+// colors the boxes in the picture to match the outfit
 function drawOutfit() {
   const top = document.querySelector("#figure-top");
   const bottom = document.querySelector("#figure-bottom");
@@ -537,7 +597,7 @@ function drawOutfit() {
   shoes.style.backgroundColor = colorFor(currentOutfit.shoes);
 }
 
-// show the outfit on the result page
+// shows the outfit on the result page
 function showResult() {
   const list = document.querySelector("#result-list");
   const notes = document.querySelector("#result-notes");
@@ -575,11 +635,11 @@ function showResult() {
     text = text + currentOutfit.notes[i] + " ";
   }
   notes.textContent = text;
+
   drawOutfit();
   showWhy();
   updateButtons();
 }
-
 
 // the "Why this outfit?" list explains every rule in plain words
 function showWhy() {
@@ -606,7 +666,7 @@ function showWhy() {
   }
 }
 
-// update the shuffle button, the wear button and the message
+// updates the shuffle button, the wear button and the message
 function updateButtons() {
   const shuffleButton = document.querySelector("#shuffle-button");
   const wearButton = document.querySelector("#wear-button");
@@ -631,6 +691,9 @@ function updateButtons() {
     message.textContent = "";
   }
 }
+
+
+/* ---------- 8. Button actions ---------- */
 
 // when "Find my outfit" is clicked
 function findClicked() {
@@ -670,62 +733,10 @@ function wearClicked() {
   showResult();
 }
 
-document.querySelector("#shuffle-button").addEventListener("click", shuffleClicked);
 
-document.querySelector("#temp-slider").addEventListener("input", sliderMoved);
-document.querySelector("#unit-button").addEventListener("click", unitClicked);
-document.querySelector("#find-button").addEventListener("click", findClicked);
+/* ---------- 9. Before you buy anything ---------- */
 
-showTemp();
-showChoiceButtons("weather-buttons", weatherOptions, "weather");
-showChoiceButtons("occasion-buttons", occasionOptions, "occasion");
-showChoiceButtons("vibe-buttons", vibeOptions, "vibe");
-
-function showPage() {
-  let name = location.hash.slice(1);
-
-  // if the address doesn't match a page, go home
-  let found = false;
-  for (let i = 0; i < pages.length; i++) {
-    if (pages[i] === name) {
-      found = true;
-    }
-  }
-  if (!found) {
-    name = "home";
-  }
-
-  // the result page needs an outfit, so go to Today if there isn't one yet
-  if (name === "result" && currentOutfit === null) {
-    name = "today";
-  }
-
-  // show the chosen page and hide the others
-  for (let i = 0; i < pages.length; i++) {
-    const page = document.querySelector("#v-" + pages[i]);
-    if (pages[i] === name) {
-      page.classList.add("on");
-    } else {
-      page.classList.remove("on");
-    }
-  }
-
-  // highlight the matching link in the nav bar
-  for (let i = 0; i < navLinks.length; i++) {
-    if (navLinks[i].getAttribute("href") === "#" + name) {
-      navLinks[i].classList.add("active");
-    } else {
-      navLinks[i].classList.remove("active");
-    }
-  }
-
-  // draw the closet whenever we land on that page
-  if (name === "closet") {
-    showCloset();
-  }
-}
-
-/* ---------- Before you buy anything ---------- */
+// looks for pieces in my closet that are like the thing I'm thinking of buying
 function checkBeforeBuying() {
   const input = document.querySelector("#buy-input");
   const result = document.querySelector("#buy-result");
@@ -770,8 +781,96 @@ function checkBeforeBuying() {
   result.textContent = "You already own " + matches.length + " like this: " + names + ".";
 }
 
-document.querySelector("#wear-button").addEventListener("click", wearClicked);
-document.querySelector("#buy-button").addEventListener("click", checkBeforeBuying);
 
+/* ---------- 10. Sale banner demo (only when the visitor asks) ---------- */
+function startBanner() {
+  const banner = document.querySelector("#sale-banner");
+  const button = document.querySelector("#banner-button");
+  let secondsLeft = 9;
+
+  button.disabled = true;
+  banner.classList.remove("calm");
+  banner.textContent = "FLASH SALE · ENDS IN 00:09 · EVERYTHING MUST GO";
+
+  // run this function every half second
+  const timer = setInterval(function () {
+    secondsLeft--;
+
+    if (secondsLeft < 0) {
+      clearInterval(timer);
+      banner.textContent = "You have enough. (Sale banners are built to rush you.)";
+      banner.classList.add("calm");
+      button.disabled = false;
+    } else {
+      banner.textContent = "FLASH SALE · ENDS IN 00:0" + secondsLeft + " · EVERYTHING MUST GO";
+    }
+  }, 500);
+}
+
+
+/* ---------- 11. Switching pages ---------- */
+function showPage() {
+  let name = location.hash.slice(1);
+
+  // if the address doesn't match a page, go home
+  let found = false;
+  for (let i = 0; i < pages.length; i++) {
+    if (pages[i] === name) {
+      found = true;
+    }
+  }
+  if (!found) {
+    name = "home";
+  }
+
+  // the result page needs an outfit, so go to Today if there isn't one yet
+  if (name === "result" && currentOutfit === null) {
+    name = "today";
+  }
+
+  // show the chosen page and hide the others
+  for (let i = 0; i < pages.length; i++) {
+    const page = document.querySelector("#v-" + pages[i]);
+    if (pages[i] === name) {
+      page.classList.add("on");
+    } else {
+      page.classList.remove("on");
+    }
+  }
+
+  // highlight the matching link in the nav bar
+  for (let i = 0; i < navLinks.length; i++) {
+    if (navLinks[i].getAttribute("href") === "#" + name) {
+      navLinks[i].classList.add("active");
+    } else {
+      navLinks[i].classList.remove("active");
+    }
+  }
+
+  // draw the closet whenever we land on that page
+  if (name === "closet") {
+    showCloset();
+  }
+}
+
+
+/* ---------- 12. Start ---------- */
+
+// connect every button to its action
+document.querySelector("#add-button").addEventListener("click", addItem);
+document.querySelector("#sample-button").addEventListener("click", addSampleCloset);
+document.querySelector("#buy-button").addEventListener("click", checkBeforeBuying);
+document.querySelector("#temp-slider").addEventListener("input", sliderMoved);
+document.querySelector("#unit-button").addEventListener("click", unitClicked);
+document.querySelector("#find-button").addEventListener("click", findClicked);
+document.querySelector("#shuffle-button").addEventListener("click", shuffleClicked);
+document.querySelector("#wear-button").addEventListener("click", wearClicked);
+document.querySelector("#banner-button").addEventListener("click", startBanner);
 window.addEventListener("hashchange", showPage);
+
+// draw the Today page choices, then show the right page
+showTemp();
+showChoiceButtons("weather-buttons", weatherOptions, "weather");
+showChoiceButtons("occasion-buttons", occasionOptions, "occasion");
+showChoiceButtons("vibe-buttons", vibeOptions, "vibe");
 showPage();
