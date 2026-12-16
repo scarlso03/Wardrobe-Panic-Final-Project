@@ -1,4 +1,6 @@
-/* ---------- 1. Colors ---------- */
+/* styles.css */
+
+/* colors */
 :root {
   --ivory: #F3F1EA;
   --stone: #CFC8B8;
@@ -7,8 +9,7 @@
   --black: #1A1A18;
 }
 
-
-/* ---------- 2. Basics ---------- */
+/* basics */
 * {
   box-sizing: border-box;
 }
@@ -50,8 +51,7 @@ h3 {
   margin: 28px 0 8px;
 }
 
-
-/* ---------- 3. Navigation bar ---------- */
+/* nav bar */
 nav {
   display: flex;
   justify-content: space-between;
@@ -80,8 +80,7 @@ nav a.active {
   background-color: var(--stone);
 }
 
-
-/* ---------- 4. Pages and boxes ---------- */
+/* pages and boxes */
 main {
   max-width: 1000px;
   margin: 0 auto;
@@ -125,8 +124,7 @@ main {
   margin: 0 0 10px;
 }
 
-
-/* ---------- 5. Buttons ---------- */
+/* buttons */
 .btn {
   display: inline-block;
   background-color: var(--moss);
@@ -186,8 +184,7 @@ button.link-button:disabled {
   cursor: pointer;
 }
 
-
-/* ---------- 6. Closet page ---------- */
+/* closet page */
 #categories {
   display: flex;
   gap: 8px;
@@ -264,8 +261,7 @@ button.link-button:disabled {
   cursor: pointer;
 }
 
-
-/* ---------- 7. Today page ---------- */
+/* today page */
 .label {
   font-size: 0.9rem;
   color: var(--bark);
@@ -309,8 +305,7 @@ input[type="range"] {
   color: white;
 }
 
-
-/* ---------- 8. Result page ---------- */
+/* result page */
 .result-layout {
   display: flex;
   gap: 40px;
@@ -361,8 +356,7 @@ input[type="range"] {
   padding-left: 20px;
 }
 
-
-/* ---------- 9. Outfit picture ---------- */
+/* outfit picture */
 #outfit-picture {
   background-color: var(--stone);
   border-radius: 18px;
@@ -379,7 +373,7 @@ input[type="range"] {
   margin: 0 auto 6px auto;
 }
 
-/* the thick border is where a layer (jacket) shows up */
+/* the thick border is the layer */
 .figure-top {
   width: 110px;
   height: 90px;
@@ -402,9 +396,7 @@ input[type="range"] {
   margin: 0 auto;
 }
 
-
-/* ---------- 10. Keyboard focus ---------- */
-/* shows which button or link is selected when the Tab key is used */
+/* shows what is selected when using tab */
 a:focus,
 button:focus,
 input:focus {
@@ -412,8 +404,7 @@ input:focus {
   outline-offset: 2px;
 }
 
-
-/* ---------- 11. Sale banner demo ---------- */
+/* sale banner */
 #sale-banner:empty {
   display: none;
 }
@@ -433,10 +424,7 @@ input:focus {
   letter-spacing: 0;
 }
 
-
-/* ---------- 12. Store mode (Christmas sale) ---------- */
-
-/* hidden until store mode turns on */
+/* store mode: hidden until the button is clicked */
 #store-strip,
 #store-bar,
 #store-hero,
@@ -446,7 +434,6 @@ input:focus {
   display: none;
 }
 
-/* the store pieces */
 #store-strip {
   background-color: #0b5d3b;
   color: white;
@@ -494,7 +481,7 @@ input:focus {
   cursor: pointer;
 }
 
-/* show the store pieces when store mode is on */
+/* store mode: show the store pieces */
 body.store-mode #store-strip,
 body.store-mode #store-bar,
 body.store-mode #store-hero,
@@ -504,7 +491,7 @@ body.store-mode .fake-price {
   display: block;
 }
 
-/* change the look of the whole site when store mode is on */
+/* store mode: change the look of the site */
 body.store-mode {
   background-color: #fffdf7;
   font-family: Arial, sans-serif;
@@ -572,8 +559,7 @@ body.store-mode .fake-price b {
   padding: 2px 6px;
 }
 
-
-/* ---------- 13. Small screens  ---------- */
+/* small screens */
 @media (max-width: 600px) {
   h1 {
     font-size: 2.8rem;

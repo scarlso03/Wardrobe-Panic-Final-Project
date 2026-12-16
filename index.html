@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,10 +7,17 @@
   <title>Wardrobe Panic</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
+
+  <!-- 
+  Title: Wardrobe Panic
+  Author: Scarlett Alonso
+  Date: 12/16/2026
+  -->
+
 </head>
 <body>
 
-  <!-- Store mode only: the countdown bar at the very top (hidden until the button is pressed) -->
+  <!-- store mode bar, hidden until the button is clicked -->
   <div id="store-strip">Today only! Free shipping ends in: <span id="strip-time">00:09</span></div>
   <div id="store-bar"></div>
 
@@ -24,7 +32,7 @@
 
   <main>
 
-    <!-- Store mode only: sale banner, snowflakes and sign-up box -->
+    <!-- store mode banner and sign up box -->
     <div id="store-hero">Christmas sale: up to 80% off sitewide. Shop now.</div>
     <p id="store-snow">❄ ❄ ❄ ❄ ❄</p>
     <div id="store-signup">
@@ -32,7 +40,7 @@
       <button id="signup-no">No thanks, I have enough</button>
     </div>
 
-    <!-- Page 1: Home -->
+    <!-- home -->
     <section class="view" id="v-home">
       <h1>Get dressed from what you already own.</h1>
       <p class="intro">No timers, no scrolling, no "shop similar."</p>
@@ -43,7 +51,7 @@
       <div id="sale-banner"></div>
     </section>
 
-    <!-- Page 2: My closet -->
+    <!-- my closet -->
     <section class="view" id="v-closet">
       <h2>Your closet</h2>
       <p id="count"></p>
@@ -70,7 +78,7 @@
       <a class="btn" href="#today">Next: today</a>
     </section>
 
-    <!-- Page 3: Today -->
+    <!-- today -->
     <section class="view" id="v-today">
       <h2>What is today like?</h2>
 
@@ -91,7 +99,7 @@
       <button id="find-button" class="btn">Find my outfit</button>
     </section>
 
-    <!-- Page 4: Result -->
+    <!-- result -->
     <section class="view" id="v-result">
       <h2>You already own this look.</h2>
 
