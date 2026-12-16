@@ -806,7 +806,7 @@ function startStoreMode() {
   button.disabled = true;
   stripTime.textContent = "00:09";
 
-  // run this function every half second
+  // runs this function every half second
   storeTimer = setInterval(function () {
     secondsLeft--;
 
@@ -837,7 +837,7 @@ function stopStoreMode() {
 function showPage() {
   let name = location.hash.slice(1);
 
-  // if the address doesn't match a page, go home
+  // if the address doesn't match a page, goes home
   let found = false;
   for (let i = 0; i < pages.length; i++) {
     if (pages[i] === name) {
@@ -848,12 +848,12 @@ function showPage() {
     name = "home";
   }
 
-  // the result page needs an outfit, so go to Today if there isn't one yet
+  // the result page needs an outfit, so goes to Today if there isn't one yet
   if (name === "result" && currentOutfit === null) {
     name = "today";
   }
 
-  // show the chosen page and hide the others
+  // shows the chosen page and hides the others
   for (let i = 0; i < pages.length; i++) {
     const page = document.querySelector("#v-" + pages[i]);
     if (pages[i] === name) {
@@ -863,7 +863,7 @@ function showPage() {
     }
   }
 
-  // highlight the matching link in the nav bar
+  // highlights the matching link in the nav bar
   for (let i = 0; i < navLinks.length; i++) {
     if (navLinks[i].getAttribute("href") === "#" + name) {
       navLinks[i].classList.add("active");
@@ -881,7 +881,7 @@ function showPage() {
 
 /* ---------- 12. Start ---------- */
 
-// connect every button to its action
+// connects every button to its action
 document.querySelector("#add-button").addEventListener("click", addItem);
 document.querySelector("#sample-button").addEventListener("click", addSampleCloset);
 document.querySelector("#buy-button").addEventListener("click", checkBeforeBuying);
@@ -894,7 +894,7 @@ document.querySelector("#banner-button").addEventListener("click", startStoreMod
 document.querySelector("#signup-no").addEventListener("click", stopStoreMode);
 window.addEventListener("hashchange", showPage);
 
-// draw the Today page choices, then show the right page
+// draws the Today page choices, then show the right page
 showTemp();
 showChoiceButtons("weather-buttons", weatherOptions, "weather");
 showChoiceButtons("occasion-buttons", occasionOptions, "occasion");
