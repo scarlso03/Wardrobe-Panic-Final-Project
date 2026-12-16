@@ -10,7 +10,7 @@
    7. Result page
    8. Button actions
    9. Before you buy anything
-   10. Sale banner demo
+   10. Store mode demo
    11. Switching pages
    12. Start
    ===================================================== */
@@ -183,6 +183,12 @@ function makeTile(item) {
   const tile = document.createElement("button");
   tile.className = "tile";
   tile.textContent = item.name;
+
+  // a fake store price (only visible in store mode)
+  const price = document.createElement("span");
+  price.className = "fake-price";
+  price.innerHTML = "<b>50% OFF</b> <s>$70.00</s> $35.00 · ONLY 2 LEFT!";
+  tile.appendChild(price);
 
   if (isInCloset(item.name)) {
     tile.classList.add("selected");
@@ -782,29 +788,48 @@ function checkBeforeBuying() {
 }
 
 
-/* ---------- 10. Sale banner demo (only when the visitor asks) ---------- */
-function startBanner() {
+/* ---------- 10. Store mode demo (only when the visitor asks) ---------- */
+let storeTimer = null;
+const originalIntro = document.querySelector(".intro").textContent;
+
+// turns the site into a shopping site
+function startStoreMode() {
   const banner = document.querySelector("#sale-banner");
   const button = document.querySelector("#banner-button");
+  const stripTime = document.querySelector("#strip-time");
   let secondsLeft = 9;
 
-  button.disabled = true;
+  document.body.classList.add("store-mode");
+  document.querySelector(".intro").textContent = "UP TO 80% OFF SITEWIDE. SHOP NOW!";
   banner.classList.remove("calm");
-  banner.textContent = "FLASH SALE · ENDS IN 00:09 · EVERYTHING MUST GO";
+  banner.textContent = "";
+  button.disabled = true;
+  stripTime.textContent = "00:09";
 
   // run this function every half second
-  const timer = setInterval(function () {
+  storeTimer = setInterval(function () {
     secondsLeft--;
 
+    // the sale never really ends, so the countdown starts over
     if (secondsLeft < 0) {
-      clearInterval(timer);
-      banner.textContent = "You have enough. (Sale banners are built to rush you.)";
-      banner.classList.add("calm");
-      button.disabled = false;
-    } else {
-      banner.textContent = "FLASH SALE · ENDS IN 00:0" + secondsLeft + " · EVERYTHING MUST GO";
+      secondsLeft = 9;
     }
+
+    stripTime.textContent = "00:0" + secondsLeft;
   }, 500);
+}
+
+// goes back to the calm site
+function stopStoreMode() {
+  const banner = document.querySelector("#sale-banner");
+  const button = document.querySelector("#banner-button");
+
+  clearInterval(storeTimer);
+  document.body.classList.remove("store-mode");
+  document.querySelector(".intro").textContent = originalIntro;
+  banner.textContent = "You have enough. (Sale banners are built to rush you.)";
+  banner.classList.add("calm");
+  button.disabled = false;
 }
 
 
@@ -847,7 +872,7 @@ function showPage() {
     }
   }
 
-  // draw the closet whenever we land on that page
+  // the closet whenever landing on that page
   if (name === "closet") {
     showCloset();
   }
@@ -865,7 +890,8 @@ document.querySelector("#unit-button").addEventListener("click", unitClicked);
 document.querySelector("#find-button").addEventListener("click", findClicked);
 document.querySelector("#shuffle-button").addEventListener("click", shuffleClicked);
 document.querySelector("#wear-button").addEventListener("click", wearClicked);
-document.querySelector("#banner-button").addEventListener("click", startBanner);
+document.querySelector("#banner-button").addEventListener("click", startStoreMode);
+document.querySelector("#signup-no").addEventListener("click", stopStoreMode);
 window.addEventListener("hashchange", showPage);
 
 // draw the Today page choices, then show the right page
